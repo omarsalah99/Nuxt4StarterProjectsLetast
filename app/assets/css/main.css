@@ -1,0 +1,369 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@keyframes slide_right {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide_left {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+:root {
+  /* Brand Primary */
+  --brand-primary-50: #e7e6f2;
+  --brand-primary-100: #b6b0d6;
+  --brand-primary-200: #928ac2;
+  --brand-primary-300: #6154a6;
+  --brand-primary-400: #423395;
+  --brand-primary-500: #13007a;
+  --brand-primary-600: #11006f;
+  --brand-primary-700: #0d0057;
+  --brand-primary-800: #0a0043;
+  --brand-primary-900: #080033;
+
+  /* Brand Secondary */
+  --brand-secondary-50: #fff3ec;
+  --brand-secondary-100: #ffdbc3;
+  --brand-secondary-200: #ffc9a6;
+  --brand-secondary-300: #ffb17d;
+  --brand-secondary-400: #ffa164;
+  --brand-secondary-500: #ff8a3d;
+  --brand-secondary-600: #e87e38;
+  --brand-secondary-700: #b5622b;
+  --brand-secondary-800: #8c4c22;
+  --brand-secondary-900: #6b3a1a;
+
+  /* Brand Accent */
+  --brand-accent-50: #f2ebfd;
+  --brand-accent-100: #d6c2f9;
+  --brand-accent-200: #c3a4f7;
+  --brand-accent-300: #a77bf3;
+  --brand-accent-400: #9661f1;
+  --brand-accent-500: #7c3aed;
+  --brand-accent-600: #7135d8;
+  --brand-accent-700: #5829a8;
+  --brand-accent-800: #442082;
+  --brand-accent-900: #341864;
+
+  /* Brand Gray */
+  --brand-gray-50: #fafbfc;
+  --brand-gray-100: #eff2f6;
+  --brand-gray-200: #e7ecf1;
+  --brand-gray-300: #dce3eb;
+  --brand-gray-400: #d5dde7;
+  --brand-gray-500: #cbd5e1;
+  --brand-gray-600: #b9c2cd;
+  --brand-gray-700: #9097a0;
+  --brand-gray-800: #70757c;
+  --brand-gray-900: #55595f;
+
+  /* Brand Red */
+  --brand-red-50: #fdecec;
+  --brand-red-100: #fac5c5;
+  --brand-red-200: #f8a9a9;
+  --brand-red-300: #f48282;
+  --brand-red-400: #f26969;
+  --brand-red-500: #ef4444;
+  --brand-red-600: #d93e3e;
+  --brand-red-700: #aa3030;
+  --brand-red-800: #832525;
+  --brand-red-900: #641d1d;
+
+  /* Brand Green */
+  --brand-green-50: #e9f9ef;
+  --brand-green-100: #baedcd;
+  --brand-green-200: #99e4b5;
+  --brand-green-300: #6bd893;
+  --brand-green-400: #4ed17e;
+  --brand-green-500: #22c55e;
+  --brand-green-600: #1fb356;
+  --brand-green-700: #188c43;
+  --brand-green-800: #136c34;
+  --brand-green-900: #0e5327;
+
+  /* Brand Yellow */
+  --brand-yellow-50: #fef5e7;
+  --brand-yellow-100: #fce1b3;
+  --brand-yellow-200: #fad28f;
+  --brand-yellow-300: #f8be5c;
+  --brand-yellow-400: #f7b13c;
+  --brand-yellow-500: #f59e0b;
+  --brand-yellow-600: #df900a;
+  --brand-yellow-700: #ae7008;
+  --brand-yellow-800: #875706;
+  --brand-yellow-900: #674205;
+
+  /* Nuxt UI Overrides */
+  --ui-brand-primary: var(--brand-primary-300);
+  --ui-brand-secondary: var(--brand-secondary-300);
+
+  /* Brand Primary */
+  --ui-brand-primary-50: var(--brand-primary-50);
+  --ui-brand-primary-100: var(--brand-primary-100);
+  --ui-brand-primary-200: var(--brand-primary-200);
+  --ui-brand-primary-300: var(--brand-primary-300);
+  --ui-brand-primary-400: var(--brand-primary-400);
+  --ui-brand-primary-500: var(--brand-primary-500);
+  --ui-brand-primary-600: var(--brand-primary-600);
+  --ui-brand-primary-700: var(--brand-primary-700);
+  --ui-brand-primary-800: var(--brand-primary-800);
+  --ui-brand-primary-900: var(--brand-primary-900);
+
+  /* Brand Secondary */
+  --ui-brand-secondary-50: var(--brand-secondary-50);
+  --ui-brand-secondary-100: var(--brand-secondary-100);
+  --ui-brand-secondary-200: var(--brand-secondary-200);
+  --ui-brand-secondary-300: var(--brand-secondary-300);
+  --ui-brand-secondary-400: var(--brand-secondary-400);
+  --ui-brand-secondary-500: var(--brand-secondary-500);
+  --ui-brand-secondary-600: var(--brand-secondary-600);
+  --ui-brand-secondary-700: var(--brand-secondary-700);
+  --ui-brand-secondary-800: var(--brand-secondary-800);
+  --ui-brand-secondary-900: var(--brand-secondary-900);
+
+  /* Brand Accent */
+  --ui-brand-accent-50: var(--brand-accent-50);
+  --ui-brand-accent-100: var(--brand-accent-100);
+  --ui-brand-accent-200: var(--brand-accent-200);
+  --ui-brand-accent-300: var(--brand-accent-300);
+  --ui-brand-accent-400: var(--brand-accent-400);
+  --ui-brand-accent-500: var(--brand-accent-500);
+  --ui-brand-accent-600: var(--brand-accent-600);
+  --ui-brand-accent-700: var(--brand-accent-700);
+  --ui-brand-accent-800: var(--brand-accent-800);
+  --ui-brand-accent-900: var(--brand-accent-900);
+
+  /* Brand Gray */
+  --ui-brand-gray-50: var(--brand-gray-50);
+  --ui-brand-gray-100: var(--brand-gray-100);
+  --ui-brand-gray-200: var(--brand-gray-200);
+  --ui-brand-gray-300: var(--brand-gray-300);
+  --ui-brand-gray-400: var(--brand-gray-400);
+  --ui-brand-gray-500: var(--brand-gray-500);
+  --ui-brand-gray-600: var(--brand-gray-600);
+  --ui-brand-gray-700: var(--brand-gray-700);
+  --ui-brand-gray-800: var(--brand-gray-800);
+  --ui-brand-gray-900: var(--brand-gray-900);
+
+  /* Brand Red */
+  --ui-brand-red-50: var(--brand-red-50);
+  --ui-brand-red-100: var(--brand-red-100);
+  --ui-brand-red-200: var(--brand-red-200);
+  --ui-brand-red-300: var(--brand-red-300);
+  --ui-brand-red-400: var(--brand-red-400);
+  --ui-brand-red-500: var(--brand-red-500);
+  --ui-brand-red-600: var(--brand-red-600);
+  --ui-brand-red-700: var(--brand-red-700);
+  --ui-brand-red-800: var(--brand-red-800);
+  --ui-brand-red-900: var(--brand-red-900);
+
+  /* Brand Green */
+  --ui-brand-green-50: var(--brand-green-50);
+  --ui-brand-green-100: var(--brand-green-100);
+  --ui-brand-green-200: var(--brand-green-200);
+  --ui-brand-green-300: var(--brand-green-300);
+  --ui-brand-green-400: var(--brand-green-400);
+  --ui-brand-green-500: var(--brand-green-500);
+  --ui-brand-green-600: var(--brand-green-600);
+  --ui-brand-green-700: var(--brand-green-700);
+  --ui-brand-green-800: var(--brand-green-800);
+  --ui-brand-green-900: var(--brand-green-900);
+
+  /* Brand Yellow */
+  --ui-brand-yellow-50: var(--brand-yellow-50);
+  --ui-brand-yellow-100: var(--brand-yellow-100);
+  --ui-brand-yellow-200: var(--brand-yellow-200);
+  --ui-brand-yellow-300: var(--brand-yellow-300);
+  --ui-brand-yellow-400: var(--brand-yellow-400);
+  --ui-brand-yellow-500: var(--brand-yellow-500);
+  --ui-brand-yellow-600: var(--brand-yellow-600);
+  --ui-brand-yellow-700: var(--brand-yellow-700);
+  --ui-brand-yellow-800: var(--brand-yellow-800);
+  --ui-brand-yellow-900: var(--brand-yellow-900);
+
+  --ui-container: 91.5rem;
+}
+
+@theme static {
+  /* Primary Colors */
+  --color-brand-primary-50: var(--brand-primary-50);
+  --color-brand-primary-100: var(--brand-primary-100);
+  --color-brand-primary-200: var(--brand-primary-200);
+  --color-brand-primary-300: var(--brand-primary-300);
+  --color-brand-primary-400: var(--brand-primary-400);
+  --color-brand-primary-500: var(--brand-primary-500);
+  --color-brand-primary-600: var(--brand-primary-600);
+  --color-brand-primary-700: var(--brand-primary-700);
+  --color-brand-primary-800: var(--brand-primary-800);
+  --color-brand-primary-900: var(--brand-primary-900);
+
+  /* Secondary Colors */
+  --color-brand-secondary-50: var(--brand-secondary-50);
+  --color-brand-secondary-100: var(--brand-secondary-100);
+  --color-brand-secondary-200: var(--brand-secondary-200);
+  --color-brand-secondary-300: var(--brand-secondary-300);
+  --color-brand-secondary-400: var(--brand-secondary-400);
+  --color-brand-secondary-500: var(--brand-secondary-500);
+  --color-brand-secondary-600: var(--brand-secondary-600);
+  --color-brand-secondary-700: var(--brand-secondary-700);
+  --color-brand-secondary-800: var(--brand-secondary-800);
+  --color-brand-secondary-900: var(--brand-secondary-900);
+
+  /* Accent Colors */
+  --color-brand-accent-50: var(--brand-accent-50);
+  --color-brand-accent-100: var(--brand-accent-100);
+  --color-brand-accent-200: var(--brand-accent-200);
+  --color-brand-accent-300: var(--brand-accent-300);
+  --color-brand-accent-400: var(--brand-accent-400);
+  --color-brand-accent-500: var(--brand-accent-500);
+  --color-brand-accent-600: var(--brand-accent-600);
+  --color-brand-accent-700: var(--brand-accent-700);
+  --color-brand-accent-800: var(--brand-accent-800);
+  --color-brand-accent-900: var(--brand-accent-900);
+
+  /* Gray Colors */
+  --color-brand-gray-50: var(--brand-gray-50);
+  --color-brand-gray-100: var(--brand-gray-100);
+  --color-brand-gray-200: var(--brand-gray-200);
+  --color-brand-gray-300: var(--brand-gray-300);
+  --color-brand-gray-400: var(--brand-gray-400);
+  --color-brand-gray-500: var(--brand-gray-500);
+  --color-brand-gray-600: var(--brand-gray-600);
+  --color-brand-gray-700: var(--brand-gray-700);
+  --color-brand-gray-800: var(--brand-gray-800);
+  --color-brand-gray-900: var(--brand-gray-900);
+
+  /* Red Colors */
+  --color-brand-red-50: var(--brand-red-50);
+  --color-brand-red-100: var(--brand-red-100);
+  --color-brand-red-200: var(--brand-red-200);
+  --color-brand-red-300: var(--brand-red-300);
+  --color-brand-red-400: var(--brand-red-400);
+  --color-brand-red-500: var(--brand-red-500);
+  --color-brand-red-600: var(--brand-red-600);
+  --color-brand-red-700: var(--brand-red-700);
+  --color-brand-red-800: var(--brand-red-800);
+  --color-brand-red-900: var(--brand-red-900);
+
+  /* Green Colors */
+  --color-brand-green-50: var(--brand-green-50);
+  --color-brand-green-100: var(--brand-green-100);
+  --color-brand-green-200: var(--brand-green-200);
+  --color-brand-green-300: var(--brand-green-300);
+  --color-brand-green-400: var(--brand-green-400);
+  --color-brand-green-500: var(--brand-green-500);
+  --color-brand-green-600: var(--brand-green-600);
+  --color-brand-green-700: var(--brand-green-700);
+  --color-brand-green-800: var(--brand-green-800);
+  --color-brand-green-900: var(--brand-green-900);
+
+  /* Yellow Colors */
+  --color-brand-yellow-50: var(--brand-yellow-50);
+  --color-brand-yellow-100: var(--brand-yellow-100);
+  --color-brand-yellow-200: var(--brand-yellow-200);
+  --color-brand-yellow-300: var(--brand-yellow-300);
+  --color-brand-yellow-400: var(--brand-yellow-400);
+  --color-brand-yellow-500: var(--brand-yellow-500);
+  --color-brand-yellow-600: var(--brand-yellow-600);
+  --color-brand-yellow-700: var(--brand-yellow-700);
+  --color-brand-yellow-800: var(--brand-yellow-800);
+  --color-brand-yellow-900: var(--brand-yellow-900);
+
+  /* Fonts */
+  --font-custom-regular: 'Cairo Regular', sans-serif;
+  --font-custom-medium: 'Cairo Medium', sans-serif;
+  --font-custom-semiBold: 'Cairo SemiBold', sans-serif;
+  --font-custom-bold: 'Cairo Bold', sans-serif;
+
+  --breakpoint-lg: 64.5rem;
+
+  /* Animations */
+  --animate-slide-right: slide_right 1s ease-in-out;
+  --animate-slide-left: slide_left 1s ease-in-out;
+}
+
+@layer base {
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #ffffff inset !important;
+    -webkit-text-fill-color: inherit !important;
+    transition: background-color 5000s ease-in-out 0s;
+    background-color: transparent !important;
+  }
+
+  input:-webkit-autofill {
+    background-color: transparent !important;
+  }
+
+  html {
+    @apply font-custom-regular;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-white;
+  }
+
+  * {
+    scroll-behavior: smooth;
+    &::-webkit-scrollbar {
+      @apply w-2 h-1.5;
+    }
+
+    &::-webkit-scrollbar-track {
+      @apply bg-transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      @apply bg-red-300 rounded-2xl;
+    }
+
+    &::selection {
+      @apply bg-green-300 text-white;
+    }
+  }
+}
+
+/* Transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: all 0.3s linear;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  filter: blur(0.2rem);
+}
+
+.slideLeft-enter-active,
+.slideLeft-leave-active {
+  transition: transform 0.5s linear;
+}
+
+.slideLeft-enter-from,
+.slideLeft-leave-to {
+  transform: translateX(100%);
+}
+
+.slideRight-enter-active,
+.slideRight-leave-active {
+  transition: transform 0.5s linear;
+}
+
+.slideRight-enter-from,
+.slideRight-leave-to {
+  transform: translateX(-100%);
+}
